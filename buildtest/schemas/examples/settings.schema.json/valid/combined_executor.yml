@@ -1,0 +1,58 @@
+system:
+  generic:
+    hostnames: ['.*']
+    moduletool: none
+    poolsize: 1
+    file_traversal_limit: 1000
+    buildspecs:
+      # whether to rebuild cache file automatically when running `buildtest buildspec find`
+      rebuild: False
+      # limit number of records to display when running `buildtest buildspec find`
+      count: 15
+      # format fields to display when running `buildtest buildspec find`, By default we will show name,description
+      format: "name,description"
+      # enable terse mode
+      terse: False
+    report:
+      count: 25
+      format: "name,id,state,runtime,returncode"
+    paths:
+      pbs: /usr/bin
+      torque: /usr/bin
+      lsf: /usr/bin
+      slurm: /usr/bin
+    executors:
+      local:
+        bash:
+          description: submit jobs on local machine
+          shell: bash -v
+      slurm:
+        haswell:
+          partition: haswell
+          options: ["-p haswell", "-t 00:10"]
+      lsf:
+        batch:
+          queue: batch
+          options: ["-q batch", "-t 00:10"]
+      pbs:
+        dev:
+          queue: development
+          options: ["-l walltime 00:10:00"]
+      torque:
+        dev:
+          queue: development
+          options: ["-l walltime 00:10:00"]
+      container:
+        ubuntu:
+          image: ubuntu:20.04
+          platform: docker
+          mounts: "/tmp:/tmp"
+          options: "--rm"
+          description: submit jobs on ubuntu container
+    compilers:
+      compiler:
+        gcc:
+          default:
+            cc: /usr/bin/gcc
+            cxx: /usr/bin/g++
+            fc: /usr/bin/gfortran

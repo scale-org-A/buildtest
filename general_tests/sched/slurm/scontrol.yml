@@ -1,0 +1,14 @@
+buildspecs:
+  slurm_config:
+    type: script
+    executor: generic.local.bash
+    description: run scontrol show config
+    tags: [slurm]
+    run: scontrol show config
+
+  show_partition:
+    type: script
+    executor: generic.local.bash
+    description: run scontrol show partition
+    tags: [slurm]
+    run: scontrol show partition

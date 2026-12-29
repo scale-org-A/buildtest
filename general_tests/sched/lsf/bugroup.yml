@@ -1,0 +1,8 @@
+
+buildspecs:
+  show_lsf_user_groups:
+    type: script
+    executor: generic.local.bash
+    description: Show information about all LSF user groups
+    tags: lsf
+    run: bugroup

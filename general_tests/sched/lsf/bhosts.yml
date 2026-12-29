@@ -1,0 +1,22 @@
+
+buildspecs:
+  display_lsf_hosts:
+    description: Show all hosts in LSF cluster
+    type: script
+    executor: generic.local.bash
+    tags: lsf
+    run: bhosts
+
+  display_hosts_format:
+    description: Show all hosts with column hostname and status
+    type: script
+    executor: generic.local.bash
+    tags: lsf
+    run: bhosts -o 'host_name status'
+
+  bhosts_version:
+    description: display version from bhosts command
+    type: script
+    executor: generic.local.bash
+    tags: lsf
+    run: bhosts -V

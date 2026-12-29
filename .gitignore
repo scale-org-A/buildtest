@@ -1,0 +1,52 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# auto generated files in $BUILDTEST_ROOT/var
+var/
+
+# generated docs from sphinx-autoapi
+docs/api
+
+# xml files generated for buildtest cdash
+*.xml
+
+# logfile
+*.log
+
+# C extensions
+*.so
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.coverage
+.coverage.*
+.cache
+coverage.xml
+*.cover
+.pytest_cache/
+
+# Sphinx documentation
+docs/_build/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+
+# ignore .packages directory
+.packages/
+Pipfile
+Pipfile.lock
+coverage.json
+
+# ignore .idea
+.idea/
