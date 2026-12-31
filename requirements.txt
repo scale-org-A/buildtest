@@ -12,4 +12,4 @@ isort
 black==26.5.1
 pyflakes
 # https://urllib3.readthedocs.io/en/latest/v2-migration-guide.html
-urllib3>=2.7.0
+urllib3>=2.8.1
